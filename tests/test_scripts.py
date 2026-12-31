@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "skills/rh-analizer/scripts"))
+sys.path.insert(0, str(RAIZ / "skills/rh-analyzer/scripts"))
 import extraer  # noqa: E402
 import generar  # noqa: E402
 import verificar  # noqa: E402

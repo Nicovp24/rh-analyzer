@@ -1,8 +1,8 @@
-# RH Analizer
+# RH Analyzer
 
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0c5c4c)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0c5c4c)](requirements.txt)
-[![Formato: Agent Skill](https://img.shields.io/badge/formato-Agent%20Skill-0c5c4c)](skills/rh-analizer/SKILL.md)
+[![Formato: Agent Skill](https://img.shields.io/badge/formato-Agent%20Skill-0c5c4c)](skills/rh-analyzer/SKILL.md)
 
 **Revisa tu CV y tu LinkedIn, y te devuelve los textos ya escritos en un PDF. La IA redacta; el código comprueba que no se haya inventado cifras ni haya perdido datos por el camino.**
 
@@ -16,7 +16,7 @@
 
 Pídele a un modelo de lenguaje que mejore un CV y suele pasar una de estas dos cosas: añade un «aumenté la eficiencia un 30 %» que nadie ha medido, o resume tanto que desaparece algo importante. Y no avisa de ninguna de las dos.
 
-RH Analizer trata el CV como un conjunto de datos con origen. Cada dato entra en un inventario, y el informe no se da por bueno hasta que todos tienen un destino.
+RH Analyzer trata el CV como un conjunto de datos con origen. Cada dato entra en un inventario, y el informe no se da por bueno hasta que todos tienen un destino.
 
 ## Qué obtienes
 
@@ -39,7 +39,7 @@ Necesitas Python 3.10 o posterior, Chrome, Edge o Chromium, y un asistente compa
 pip install -r requirements.txt
 ```
 
-Copia la carpeta `skills/rh-analizer` en la carpeta de skills de tu asistente. Su documentación indica dónde está.
+Copia la carpeta `skills/rh-analyzer` en la carpeta de skills de tu asistente. Su documentación indica dónde está.
 
 Reúne lo que tengas:
 
@@ -59,8 +59,8 @@ Y pídelo con tus palabras:
 El ejemplo ya trae el análisis hecho, así que puedes verificarlo y generar su PDF:
 
 ```bash
-python skills/rh-analizer/scripts/verificar.py ejemplos/lucia/fuentes.json ejemplos/lucia/informe.json
-python skills/rh-analizer/scripts/generar.py ejemplos/lucia/informe.json
+python skills/rh-analyzer/scripts/verificar.py ejemplos/lucia/fuentes.json ejemplos/lucia/informe.json
+python skills/rh-analyzer/scripts/generar.py ejemplos/lucia/informe.json
 ```
 
 ## Cómo funciona
@@ -83,7 +83,7 @@ flowchart LR
 |---|---|---|
 | `extraer.py` | Código | Saca el texto, convierte cada página del PDF en imagen y avisa de columnas, tablas o caracteres rotos |
 | Inventario | IA | Divide el material en datos sueltos, cada uno con su identificador |
-| Diagnóstico y redacción | IA | Aplica las guías de [`references/`](skills/rh-analizer/references) y escribe los textos |
+| Diagnóstico y redacción | IA | Aplica las guías de [`references/`](skills/rh-analyzer/references) y escribe los textos |
 | `verificar.py` | Código | Devuelve error si algo no cuadra |
 | `generar.py` | Código | Crea el PDF y un archivo con los textos para copiar |
 
@@ -122,7 +122,7 @@ También comprueba límites de caracteres, huecos sin rellenar, caracteres rotos
 ## Desarrollo
 
 ```text
-skills/rh-analizer/
+skills/rh-analyzer/
 ├── SKILL.md        Flujo de trabajo para el asistente
 ├── references/     Criterios de redacción, LinkedIn, CV y formato de datos
 ├── scripts/        Extraer, verificar y generar

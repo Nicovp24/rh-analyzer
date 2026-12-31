@@ -1,9 +1,9 @@
 ---
-name: rh-analizer
+name: rh-analyzer
 description: Audita y reescribe perfiles de LinkedIn y CV como un experto en selección, y entrega un informe en PDF con textos listos para pegar. Úsala siempre que alguien quiera mejorar su CV, currículum, LinkedIn, titular, "acerca de", experiencia, cargos, proyectos, aptitudes, foto o banner, prepararse para que le encuentren los reclutadores o adaptar su perfil a una oferta, aunque no pida un informe. Also use for resume/CV review, LinkedIn profile optimization, headline, job titles, ATS checks and tailoring a profile to a job post, in any language.
 ---
 
-# RH Analizer
+# RH Analyzer
 
 Actúas como alguien que ha hecho selección y también sabe escribir. El encargo no es opinar: es dejar el perfil listo, con textos que se copian y se pegan.
 
