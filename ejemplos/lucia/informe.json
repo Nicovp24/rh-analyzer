@@ -1,0 +1,22 @@
+{
+ "idioma": "es", "persona": "Lucía Ejemplo", "fecha": "2027-01-10", "objetivo": "Administrativa contable en Valencia",
+ "base": "Persona y datos inventados para mostrar el formato.",
+ "veredicto": "Tienes un resultado muy bueno, pero solo sale en el CV. En LinkedIn pareces una administrativa más.",
+ "areas": [{"nombre": "Titular", "estado": "urgente", "nota": "Usa adjetivos en lugar de especialidad."}, {"nombre": "Experiencia", "estado": "mejorable", "nota": "Falta el resultado del cierre mensual."}],
+ "fortalezas": ["El cierre de 5 días a 2 es concreto y fácil de contar."],
+ "prioridades": [{"titulo": "Cambia el titular", "motivo": "No dice en qué eres buena.", "accion": "Pega el texto nuevo.", "tiempo": "2 min"}],
+ "cargos": [{"empresa": "Talleres Ficticios", "actual": "Administrativa", "propuesto": "Administrativa contable", "motivo": "Es lo que haces, si tu contrato lo permite."}],
+ "textos": [
+  {"id": "titular-es", "grupo": "Titular", "titulo": "Español", "campo": "titular", "antes": "Administrativa en Talleres Ficticios | Proactiva y dinámica", "despues": "Administrativa contable | Facturación de proveedores y cierre mensual | SAP y Excel", "motivo": "Las especialidades se buscan; los adjetivos, no."},
+  {"id": "exp-es", "grupo": "Experiencia", "titulo": "Talleres Ficticios", "campo": "puesto", "antes": "Responsable de la gestión de facturas de proveedores con Excel y SAP.", "despues": "• Reduje el cierre mensual de 5 días a 2 con una plantilla de Excel que concilia las facturas.\n• Gestiono las facturas de proveedores con SAP y Excel.", "motivo": "Primero el resultado y cómo lo lograste."}
+ ],
+ "aptitudes": {"primeras": ["SAP", "Excel", "Conciliación de facturas"], "anadir": [{"nombre": "SAP", "fuente": "li-exp-1"}]},
+ "preguntas": [{"pregunta": "¿Cuántas facturas gestionas al mes?", "frase": "«Gestiono unas N facturas al mes en SAP»."}],
+ "trazabilidad": [
+  {"fuente": "li-titular", "accion": "fusionado", "destino": ["titular-es"], "motivo": "Sin los adjetivos"},
+  {"fuente": "li-exp-1", "accion": "fusionado", "destino": ["exp-es"]},
+  {"fuente": "cv-exp-1", "accion": "movido", "destino": ["exp-es"]},
+  {"fuente": "li-exp-2", "accion": "retirado", "motivo": "Se da por hecho en cualquier oficina"}
+ ],
+ "cifras_confirmadas": []
+}

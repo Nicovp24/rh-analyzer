@@ -1,0 +1,6 @@
+{"fuentes": [
+ {"id": "li-titular", "origen": "LinkedIn", "seccion": "Titular", "texto": "Administrativa en Talleres Ficticios | Proactiva y dinámica"},
+ {"id": "li-exp-1", "origen": "LinkedIn", "seccion": "Experiencia", "texto": "Responsable de la gestión de facturas de proveedores con Excel y SAP."},
+ {"id": "cv-exp-1", "origen": "CV", "seccion": "Experiencia", "texto": "Plantilla de Excel para conciliar facturas: el cierre mensual pasó de 5 días a 2."},
+ {"id": "li-exp-2", "origen": "LinkedIn", "seccion": "Experiencia", "texto": "Uso de fotocopiadora y fax."}
+]}

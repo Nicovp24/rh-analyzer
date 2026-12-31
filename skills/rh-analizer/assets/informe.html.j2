@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ idioma }}"><head><meta charset="utf-8"><title>{{ e.informe }} · {{ i.persona }}</title>
+<style>
+@page { size: A4; margin: 17mm 18mm 18mm; @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #65706d; } }
+:root { --tinta:#17211f; --suave:#5a6663; --linea:#d5dcda; --verde:#0c5c4c; --papel:#f1f5f3; --rojo:#a5301f; --ocre:#80590a; }
+* { box-sizing: border-box; }
+body { margin:0; font: 9.6pt/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color:var(--tinta); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,h3,h4,p,ul,ol,dl { margin:0; } h1,h2,h3,h4 { break-after:avoid; line-height:1.2; }
+h1 { font: 600 27pt/1.08 Georgia, serif; margin:2mm 0 4mm; }
+h2 { font: 600 17pt/1.2 Georgia, serif; margin:11mm 0 4mm; padding-top:3mm; border-top:1.5pt solid var(--tinta); }
+h3 { font-size:12pt; margin:7mm 0 2.5mm; color:var(--verde); }
+h4 { font-size:10pt; }
+.nuevo { break-before:page; margin-top:0; }
+h2 + .nota { break-after:avoid; margin-bottom:4mm; }
+.meta, .nota { color:var(--suave); } .nota { font-size:8.8pt; }
+.veredicto { font: 13pt/1.45 Georgia, serif; margin:5mm 0; }
+ul { padding-left:4.5mm; } li { margin:.8mm 0; } p,li { orphans:3; widows:3; }
+table { width:100%; border-collapse:collapse; font-size:9pt; } thead { display:table-header-group; }
+th { text-align:left; font-weight:600; color:var(--suave); font-size:8.4pt; } th,td { padding:1.7mm 3mm 1.7mm 0; border-bottom:.5pt solid var(--linea); vertical-align:top; } tr { break-inside:avoid; }
+.estado { font-weight:600; white-space:nowrap; } .urgente { color:var(--rojo); } .mejorable { color:var(--ocre); } .fuerte { color:var(--verde); }
+.pasos { list-style:none; padding:0; counter-reset:p; }
+.pasos li { counter-increment:p; position:relative; padding:0 0 3.2mm 9mm; margin:0; break-inside:avoid; }
+.pasos li::before { content:counter(p); position:absolute; left:0; top:-.6mm; font:600 15pt/1.2 Georgia,serif; color:var(--verde); }
+.tiempo { float:right; color:var(--suave); font-size:8.6pt; }
+.bloque { break-inside:avoid; margin:0 0 3.6mm; }
+.corto { break-inside:avoid; }
+.texto { margin:0 0 7mm; }
+.cab { display:flex; justify-content:space-between; align-items:baseline; break-after:avoid; margin-bottom:1.5mm; }
+.antes { color:var(--suave); font-size:8.7pt; white-space:pre-line; margin-bottom:2mm; break-after:avoid; }
+.despues { background:var(--papel); padding:4mm 4.5mm; white-space:pre-line; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.titular { font-size:11.5pt; font-weight:600; }
+.porque { margin-top:2mm; font-size:9pt; }
+.alt { margin-top:2.5mm; padding-left:4mm; break-inside:avoid; } .alt p + p { white-space:pre-line; }
+dt { font-weight:600; font-size:8.6pt; color:var(--suave); } dd { margin:0 0 1.5mm; }
+.traza { font-size:8pt; line-height:1.4; }
+</style></head><body>
+<p class="meta">{{ e.informe }} · {{ i.fecha }}</p>
+<h1>{{ i.persona }}</h1>
+{% if i.objetivo %}<p><b>{{ e.objetivo }}:</b> {{ i.objetivo }}</p>{% endif %}
+<p class="veredicto">{{ i.veredicto }}</p>
+{% if i.areas %}<h3>{{ e.areas }}</h3><table>{% for a in i.areas %}<tr><td><b>{{ a.nombre }}</b></td><td class="estado {{ a.estado }}">{{ e[a.estado] }}</td><td>{{ a.nota }}</td></tr>{% endfor %}</table>{% endif %}
+{% if i.fortalezas %}<div class="bloque"><h3>{{ e.fortalezas }}</h3><ul>{% for f in i.fortalezas %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+{% if i.base %}<p class="nota"><b>{{ e.base }}:</b> {{ i.base }}</p>{% endif %}
+
+{% if i.prioridades %}<h2 class="nuevo">{{ e.prioridades }}</h2><ol class="pasos">{% for p in i.prioridades %}<li>{% if p.tiempo %}<span class="tiempo">{{ p.tiempo }}</span>{% endif %}<h4>{{ p.titulo }}</h4><p>{{ p.motivo }}</p><p><b>{{ p.accion }}</b></p></li>{% endfor %}</ol>{% endif %}
+{% if i.contradicciones %}<h2>{{ e.contradicciones }}</h2>{% for c in i.contradicciones %}<div class="bloque"><h4>{{ c.tema }}</h4><ul>{% for v in c.versiones %}<li>{{ v }}</li>{% endfor %}</ul><p><b>{{ e.solucion }}:</b> {{ c.solucion }}</p></div>{% endfor %}{% endif %}
+{% if i.cargos %}<h2>{{ e.cargos }}</h2><table><thead><tr><th>{{ e.empresa }}</th><th>{{ e.actual }}</th><th>{{ e.propuesto }}</th><th>{{ e.motivo }}</th></tr></thead>{% for c in i.cargos %}<tr><td>{{ c.empresa }}</td><td>{{ c.actual }}</td><td><b>{{ c.propuesto }}</b></td><td>{{ c.motivo }}</td></tr>{% endfor %}</table>{% endif %}
+
+{% if grupos %}<h2 class="nuevo">{{ e.textos }}</h2><p class="nota">{{ e.copiar }}</p>
+{% for grupo, textos in grupos.items() %}<h3>{{ grupo }}</h3>{% for t in textos %}<div class="texto{{ ' corto' if t.despues|length < 900 }}">
+<div class="cab"><h4>{{ t.titulo }}</h4><span class="nota">{{ t.despues|length }}{% if limites.get(t.campo) %} / {{ limites[t.campo] }}{% endif %} {{ e.caracteres }}</span></div>
+{% if t.antes %}<p class="antes"><b>{{ e.antes }}:</b> {{ t.antes }}</p>{% endif %}
+<div class="despues{{ ' titular' if t.campo == 'titular' }}">{{ t.despues }}</div>
+{% if t.motivo %}<p class="porque"><b>{{ e.motivo }}:</b> {{ t.motivo }}</p>{% endif %}
+{% for a in t.alternativas or [] %}<div class="alt"><p class="nota">{{ a.uso }}</p><p>{{ a.texto }}</p></div>{% endfor %}
+</div>{% endfor %}{% endfor %}{% endif %}
+
+{% if i.aptitudes %}{% set s = i.aptitudes %}<h2>{{ e.aptitudes }}</h2>
+{% if s.primeras %}<div class="bloque"><h4>{{ e.primeras }}</h4><p>{{ s.primeras|join(' · ') }}</p></div>{% endif %}
+{% if s.anadir %}<div class="bloque"><h4>{{ e.anadir }}</h4><p>{{ s.anadir|map(attribute='nombre')|join(' · ') }}</p></div>{% endif %}
+{% if s.corregir %}<div class="bloque"><h4>{{ e.corregir }}</h4><ul>{% for c in s.corregir %}<li>{{ c.de }} → <b>{{ c.a }}</b></li>{% endfor %}</ul></div>{% endif %}
+{% if s.quitar %}<div class="bloque"><h4>{{ e.quitar }}</h4><ul>{% for c in s.quitar %}<li><b>{{ c.nombre }}</b>: {{ c.motivo }}</li>{% endfor %}</ul></div>{% endif %}{% endif %}
+{% if i.visual %}<h2>{{ e.visual }}</h2>{% for v in i.visual %}<div class="bloque"><h4>{{ v.elemento }}</h4><dl>{% for k in ['bien','cambiar','como'] %}{% if v[k] %}<dt>{{ e[k] }}</dt><dd>{{ v[k] }}</dd>{% endif %}{% endfor %}</dl></div>{% endfor %}{% endif %}
+{% if i.preguntas %}<h2>{{ e.preguntas }}</h2><p class="nota">{{ e.preguntas_intro }}</p>{% for q in i.preguntas %}<div class="bloque"><h4>{{ q.pregunta }}</h4>{% if q.frase %}<p><span class="meta">{{ e.frase }}:</span> {{ q.frase }}</p>{% endif %}</div>{% endfor %}{% endif %}
+{% if i.plan %}<h2>{{ e.plan }}</h2>{% for p in i.plan %}<div class="bloque"><h4>{{ p.cuando }}</h4><ul>{% for t in p.tareas %}<li>{{ t }}</li>{% endfor %}</ul></div>{% endfor %}{% endif %}
+{% if i.traza_vista %}<h2 class="nuevo">{{ e.trazabilidad }}</h2><p class="nota">{{ e.traza_intro }}</p><table class="traza"><thead><tr><th>{{ e.original }}</th><th>{{ e.destino }}</th></tr></thead>{% for r in i.traza_vista %}<tr><td>{{ r.texto }}<br><span class="meta">{{ r.lugar }}</span></td><td>{{ r.destino }}</td></tr>{% endfor %}</table>{% endif %}
+</body></html>
